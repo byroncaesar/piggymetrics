@@ -1,0 +1,24 @@
+spring:
+  # 跟踪信息在Zipkin-Server服务重启后便会丢失，我们可以将这些信息存储到MySQL或者elasticsearch中。
+  #如下演示基于Mysql的持久化存储 导入库表，库表SQL文件在io.zipkin.java:zipkin-storage-mysql:2.6.1依赖里可以找到
+  datasource:
+    url: jdbc:mysql://localhost:3306/zipkin?useUnicode=true&characterEncoding=utf-8
+    driver-class-name: com.mysql.jdbc.Driver
+    username: root
+    password: root
+zipkin:
+  discovery-client-enabled: false
+#  storage:
+#    type: mysql
+
+
+management:
+  metrics:
+    web:
+      server:
+        auto-time-requests: false # java.lang.IllegalArgumentException: Prometheus requires that all meters with the same name have the same set of tag keys. There is already an existing meter containing tag keys [exception, method, status, uri]. The meter you are attempting to register has keys [method, status, uri].
+
+server:
+  #  servlet:
+  #    context-path: /zipkin-server
+  port: 9411

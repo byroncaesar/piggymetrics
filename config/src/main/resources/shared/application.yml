@@ -15,13 +15,35 @@ eureka:
     prefer-ip-address: true
   client:
     serviceUrl:
-      defaultZone: http://registry:8761/eureka/
+      defaultZone: http://localhost:8761/eureka/
 
 security:
   oauth2:
     resource:
-      user-info-uri: http://auth-service:5000/uaa/users/current
+      user-info-uri: http://localhost:5000/uaa/users/current
 
 spring:
   rabbitmq:
-    host: rabbitmq
+    host: localhost
+  sleuth:
+    sampler:
+      probability: 1.0 # Sleuth的采样百分比，在0~1之间，1表示100%采集
+  zipkin:
+    enabled: true
+    base-url: http://localhost:9411
+    discovery-client-enabled: false # 配置成false，使registry将其当成一个URL，不要按服务名处理。
+    sender:
+      type: web # https://cloud.spring.io/spring-cloud-sleuth/reference/html/#sending-spans-to-zipkin
+#    service:
+#      name: ${spring.application.name}
+    compression:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*" # 可以用【*】来表示开放所有的监控
+  info:
+    defaults:
+      enabled: true
